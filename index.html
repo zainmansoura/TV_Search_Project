@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TV Search</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>TV Search</h1>
+
+    <form id="search-form">
+      <label for="search-input">Show name</label>
+      <div class="row">
+        <input id="search-input" type="text" placeholder="e.g. Friends" required>
+        <button type="submit">Search</button>
+      </div>
+    </form>
+  </header>
+
+  <main>
+    <!-- aria-live makes screen readers read this message when it changes -->
+    <p id="message" aria-live="polite">Type a name to start.</p>
+    <section id="results"></section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
