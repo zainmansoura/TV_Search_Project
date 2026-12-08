@@ -23,10 +23,6 @@ form {
   margin: 0 auto;
   text-align: left;
 }
-label {
-  display: block;
-  margin-bottom: 6px;
-}
 .row {
   display: flex;
   gap: 8px;
