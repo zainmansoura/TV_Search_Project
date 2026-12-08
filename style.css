@@ -17,7 +17,7 @@ main {
   margin: 0 auto;
   padding: 0 16px 32px;
 }
-/* ---------- Search form ---------- */
+
 form {
   max-width: 500px;
   margin: 0 auto;
@@ -52,7 +52,6 @@ button:hover {
   background-color: #ffc069;
 }
 
-/* Visible outline when using the keyboard (accessibility) */
 input:focus, button:focus, a:focus, summary:focus {
   outline: 3px solid #ffffff;
   outline-offset: 2px;
@@ -61,7 +60,6 @@ input:focus, button:focus, a:focus, summary:focus {
   text-align: center;
 }
 
-/* ---------- Results (phone: 1 column) ---------- */
 #results {
   display: grid;
   grid-template-columns: 1fr;
@@ -106,14 +104,12 @@ summary {
   color: #f2a541;
 }
 
-/* ---------- Tablet: 2 columns ---------- */
 @media (min-width: 700px) {
   #results {
     grid-template-columns: 1fr 1fr;
   }
 }
 
-/* ---------- Desktop: 3 columns ---------- */
 @media (min-width: 1100px) {
   #results {
     grid-template-columns: 1fr 1fr 1fr;
