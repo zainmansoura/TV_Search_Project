@@ -60,7 +60,7 @@ input:focus, button:focus, a:focus, summary:focus {
   text-align: center;
 }
 
-#results {
+#results, #suggestions {
   display: grid;
   grid-template-columns: 1fr;
   gap: 16px;
@@ -105,13 +105,13 @@ summary {
 }
 
 @media (min-width: 700px) {
-  #results {
+  #results, #suggestions {
     grid-template-columns: 1fr 1fr;
   }
 }
 
 @media (min-width: 1100px) {
-  #results {
+  #results, #suggestions {
     grid-template-columns: 1fr 1fr 1fr;
   }
 }
