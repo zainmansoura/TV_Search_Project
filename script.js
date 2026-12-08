@@ -1,6 +1,7 @@
 const form = document.getElementById("search-form");
 const input = document.getElementById("search-input");
 const message = document.getElementById("message");
+const suggestions = document.getElementById("suggestions");
 const results = document.getElementById("results");
 
 form.addEventListener("submit", function (event) {
@@ -37,6 +38,31 @@ function displayShows(data, query) {
 
   let html = "";
 
+async function loadSuggestions() {
+  const titles = [
+    "Friends",
+    "Breaking Bad",
+    "The Office",
+    "Game of Thrones",
+    "Sherlock",
+    "The Last of Us"
+  ];
+
+  try {
+    const requests = titles.map(async function(title) {
+      const url = "https://api.tvmaze.com/search/shows?q=" + encodeURIComponent(title);
+      const response = await fetch(url);
+      const data = await response.json();
+
+      return data.length > 0 ? data[0] : null;
+    });
+    const data = (await Promise.all(requests)).filter(Boolean);
+    displayShows(data, "Suggested shows", suggestions, false);
+    } catch (error) {
+    suggestions.textContent = "Unable to load suggestions.";
+  }
+}
+  
   for (let i = 0; i < data.length; i++) {
     const show = data[i].show;
 
